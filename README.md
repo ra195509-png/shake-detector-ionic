@@ -1,170 +1,58 @@
-# 📱 Detector de Equilíbrio - Ionic React
+Detector de Shake - Trabalho Aula 7
+Esse é o meu projeto da disciplina onde a gente teve que implementar o acesso aos sensores do celular. Escolhi fazer o detector de movimento (shake) porque achei mais prático de testar e demonstrar.
+O que eu fiz
+Desenvolvi uma aplicação que detecta quando o usuário sacode o dispositivo móvel. A implementação foi baseada nos conceitos apresentados nos slides da aula 7, especificamente sobre os "cinco sentidos da aplicação". Escolhi trabalhar com o sensor de equilíbrio (acelerômetro).
+Funcionalidades principais
 
-Projeto desenvolvido como parte da **Aula 7 - Despertando o Hardware**, implementando acesso a sensores físicos do celular usando Ionic, React e TypeScript.
+Detecção de movimento em tempo real através do acelerômetro
+Visualização dos valores capturados nos eixos X, Y e Z
+Contador de eventos de shake detectados
+Interface visual com feedback de estado
 
-## 🎯 Sobre o Projeto
-
-Este aplicativo demonstra o uso do **sensor de movimento (acelerômetro)** para detectar quando o usuário agita o celular (shake detection). A implementação segue os conceitos apresentados nos slides da aula sobre "Equilíbrio: A Volatilidade da Inércia Físico-Digital".
-
-## 🚀 Funcionalidades
-
-### Tab 1 - Shake Detector (Principal)
-- ✅ Detecção de movimento em tempo real usando `devicemotion` API
-- ✅ Visualização dos valores X, Y, Z do acelerômetro
-- ✅ Indicador visual quando shake é detectado
-- ✅ Contador de shakes realizados
-- ✅ Filtro matemático com threshold (|X| > 15 ou |Y| > 15)
-- ✅ Cooldown de 1 segundo entre detecções
-
-### Tab 2 - Galeria de Fotos
-- ✅ Implementação de câmera (já existente no projeto base)
-- ✅ Hook `usePhotoGallery` para captura e armazenamento
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Ionic Framework** - Framework mobile híbrido
-- **React 19** - Biblioteca JavaScript para UI
-- **TypeScript** - Superset do JavaScript com tipagem
-- **Capacitor** - Bridge nativo para acessar hardware do dispositivo
-- **Web Device Motion API** - API nativa para acelerômetro
-
-## 📋 Conceitos Implementados (baseados na Aula 7)
-
-### Sensor de Equilíbrio (Slide 5-6)
-- **Desafio**: Sensores físicos frequentemente sofrem atrasos ou retornam dados ruidosos
-- **Solução**: Uso do evento `devicemotion` combinado com limites matemáticos rígidos para filtrar micro-tremores e focar no impacto real
-
-### Implementação Técnica
-```typescript
-// Hook customizado: useDeviceMotion.ts
-const SHAKE_THRESHOLD = 15;
-const SHAKE_COOLDOWN = 1000; // 1 segundo
-
+Utilizei a API devicemotion que já é nativa do navegador, então não foi necessário adicionar bibliotecas externas para essa funcionalidade.
+Como funciona
+O sistema monitora continuamente os dados do acelerômetro do dispositivo. Quando a variação de movimento nos eixos X ou Y ultrapassa o threshold de 15 unidades, o evento é registrado como um shake. Implementei um cooldown de 1 segundo entre detecções para evitar contagens duplicadas do mesmo movimento.
+typescript// Lógica básica de detecção
 window.addEventListener('devicemotion', (event) => {
-  const { x, y, z } = event.acceleration;
+  const { x, y } = event.acceleration;
   
   if (Math.abs(x) > 15 || Math.abs(y) > 15) {
-    // Shake detectado!
+    // Shake detectado
   }
 });
-```
+Tecnologias utilizadas
 
-## 🏗️ Estrutura do Projeto
+Ionic Framework + React - seguindo o padrão já estabelecido na disciplina
+TypeScript - para tipagem estática e melhor manutenibilidade
+DeviceMotion API - interface nativa para acesso ao acelerômetro
 
-```
-StartKit/
-├── src/
-│   ├── hooks/
-│   │   ├── useDeviceMotion.ts    # Hook para acelerômetro
-│   │   └── usePhotoGallery.ts    # Hook para câmera
-│   ├── pages/
-│   │   ├── Tab1.tsx              # Shake Detector
-│   │   ├── Tab2.tsx              # Galeria de Fotos
-│   │   └── Tab3.tsx              # Tab extra
-│   ├── App.tsx                   # Configuração de rotas
-│   └── main.tsx                  # Entry point
-├── package.json
-└── README.md
-```
+Como executar
+Para executar o projeto localmente:
 
-## 💻 Como Executar
+Clone o repositório
+Execute npm install para instalar as dependências
+Execute npm run dev para iniciar o servidor de desenvolvimento
 
-### Pré-requisitos
-- Node.js (v16 ou superior)
-- npm ou yarn
-- Ionic CLI: `npm install -g @ionic/cli`
+Observação importante: Para testes completos da funcionalidade, é necessário utilizar um dispositivo físico. Em navegadores desktop, os valores do acelerômetro retornam zero por ausência do hardware.
+Para testes em dispositivo móvel:
 
-### Instalação
+Execute npm run dev -- --host e acesse através do IP da rede local
+Ou realize o build e instale a aplicação Android
 
-1. Clone o repositório
-```bash
-git clone <seu-repositorio>
-cd StartKit
-```
+Aprendizados
+Durante o desenvolvimento, pude compreender na prática como funciona a integração com sensores de hardware através de APIs web. Inicialmente esperava maior complexidade na implementação, mas a API devicemotion se mostrou bastante acessível.
+O principal desafio foi calibrar o threshold adequado para detecção de shake - valores muito baixos geravam falsos positivos, enquanto valores muito altos tornavam a detecção insensível.
+Também aprofundei conhecimentos sobre gerenciamento de estado no React quando lidando com fluxos contínuos de dados em tempo real e o correto uso de event listeners com cleanup.
+Estrutura do projeto
+src/
+├── hooks/
+│   └── useDeviceMotion.ts    # Hook customizado para gerenciar acelerômetro
+├── pages/
+│   └── Tab1.tsx              # Componente principal da interface
+└── App.tsx                   # Configuração de rotas da aplicação
+Referências
+A implementação foi baseada nos slides 5 e 6 da Aula 7, que abordam especificamente o sensor de equilíbrio e a volatilidade da inércia físico-digital. O código segue a matriz de integração de hardware nativo apresentada no slide 13.
+Autor
+Nycolas Neves
 
-2. Instale as dependências
-```bash
-npm install
-```
-
-3. Execute em modo desenvolvimento
-```bash
-npm run dev
-# ou
-ionic serve
-```
-
-4. Para testar no celular (recomendado para sensores)
-```bash
-# Adicionar plataforma Android
-ionic capacitor add android
-
-# Build e sincronização
-ionic capacitor sync
-
-# Executar no dispositivo
-ionic capacitor run android
-```
-
-## 📱 Testando no Celular
-
-**IMPORTANTE**: O sensor `devicemotion` só funciona corretamente em dispositivos físicos. No navegador desktop, os valores podem aparecer como `0`.
-
-### Opções para testar:
-
-1. **Dispositivo físico via USB** (recomendado)
-   - Mais preciso
-   - Teste real do sensor
-
-2. **Navegador mobile**
-   - Acesse via IP local (ex: `http://192.168.1.X:8100`)
-   - Funciona se o site estiver em HTTPS ou localhost
-
-3. **Emulador Android Studio**
-   - Pode simular movimento via controles virtuais
-   - Menos preciso que dispositivo real
-
-## 🎓 Referências da Aula 7
-
-- **Slide 2**: Os Cinco Sentidos da Aplicação
-- **Slide 5**: Equilíbrio - A Volatilidade da Inércia Físico-Digital
-- **Slide 6**: Implementação - Detecção de Impacto (Shake)
-- **Slide 13**: Matriz de Integração de Hardware Nativo
-
-### Matriz de Implementação
-
-| Sentido | API Web/Nativa | Mecanismo de Disparo | Integração React |
-|---------|----------------|----------------------|------------------|
-| Equilíbrio | `devicemotion` | EventListener Direto | Matemática Condicional |
-
-## 👨‍💻 Autor
-
-**Nycolas Neves**
-
----
-
-## 📄 Licença
-
-Este projeto foi desenvolvido para fins educacionais como parte do curso da UCDB.
-
----
-
-## 🎯 Próximos Passos (Opcional)
-
-Para expandir o projeto, você pode implementar outros sensores da aula:
-
-- [ ] **Audição** - Web Audio API para captura de frequências
-- [ ] **Visão** - BarcodeDetector para QR Code
-- [ ] **Tato** - NDEFReader para NFC
-- [ ] **Conexão** - Bluetooth API para dispositivos BLE
-
----
-
-### 📸 Screenshots
-
-![Shake Detector](docs/screenshot-shake.png)
-_Tela principal mostrando detector de shake em ação_
-
----
-
-**Desenvolvido com ❤️ usando Ionic + React + TypeScript**
+Projeto desenvolvido para a disciplina de Desenvolvimento Mobile - UCDB
