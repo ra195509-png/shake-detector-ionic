@@ -1,0 +1,7 @@
+{
+  "name": "StartKit",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
